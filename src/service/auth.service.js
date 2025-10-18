@@ -73,13 +73,5 @@ export const LoginUser = async({email, password}) => {
 
 // 登出
 export const Logout = async(token) => {
-  try {
-    const payload = verifyRefreshToken(token);
-   await prisma.user.update({
-    where: { id: payload.sub },
-    data: { refreshTokenHash: null, tokenVersion:  { increment: 1 }  }// 也可增加版本，讓舊 access 全失效
-   })
-  } catch (error) {
-    
-  }
+// 今天晚上要做logout
 }
