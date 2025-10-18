@@ -1,0 +1,13 @@
+// 保護路由用的中介層
+export function authGuard(req, res, next) {
+  const auth = req.headers.authorization;
+  if (!auth?.startsWith('Bearer ')) return res.status(401).json({ message: '缺少 Bearer Token' });
+  const token = auth.slice('Bearer '.length);
+  try {
+    const decoded = verifyAccessToken(token);
+    req.user = { id: decoded.sub };
+    next();
+  } catch {
+    return res.status(401).json({ message: 'Access token 無效或已過期' });
+  }
+}
